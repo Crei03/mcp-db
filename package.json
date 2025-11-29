@@ -1,0 +1,21 @@
+{
+  "name": "db-mcp",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "dev": "tsx src/app.ts",
+    "mcp": "tsx src/mcp-server.ts"
+  },
+  "devDependencies": {
+    "@types/node": "^20.11.19",
+    "tsx": "^4.7.0",
+    "typescript": "^5.3.3"
+  },
+  "dependencies": {
+    "@modelcontextprotocol/sdk": "^1.23.0",
+    "mysql2": "^3.11.3",
+    "pg": "^8.16.3",
+    "zod": "^4.24.2"
+  }
+}
