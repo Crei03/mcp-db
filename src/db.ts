@@ -104,7 +104,8 @@ export async function listTables(config: DbConfig): Promise<string[]> {
         `
           SELECT table_name
           FROM information_schema.tables
-          WHERE table_schema NOT IN ('pg_catalog', 'information_schema')
+          WHERE table_schema = 'public'
+            AND table_type = 'BASE TABLE'
           ORDER BY table_name
         `,
       );
@@ -121,16 +122,17 @@ export async function listTables(config: DbConfig): Promise<string[]> {
 
   if (config.kind === "mysql") {
     return withMySqlConn(config, async (conn) => {
-      const [rows] = await conn.execute<{ table_name: string }[]>(
+      const [rows] = await conn.execute(
         `
           SELECT table_name
           FROM information_schema.tables
           WHERE table_schema = ?
+            AND table_type = 'BASE TABLE'
           ORDER BY table_name
         `,
         [config.database],
       );
-      const names = rows.map((r) => r.table_name);
+      const names = (rows as any[]).map((r: any) => r.table_name || r.TABLE_NAME);
       const history: HistoryEntry = {
         dbName: config.name,
         tables: names,
